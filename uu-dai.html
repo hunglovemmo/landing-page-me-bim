@@ -208,7 +208,8 @@ reportButton.addEventListener('click', async () => {
       signal: AbortSignal.timeout(20000)
     });
     if (!response.ok || (await response.json()).ok !== true) throw new Error('Could not record payment report');
-    status.textContent = 'Đã ghi nhận. Đang mở nhóm hỗ trợ…';
+    status.textContent = 'Đã ghi nhận thông báo chuyển khoản. Bạn vui lòng kiểm tra email, bao gồm mục Spam/Thư rác, để xem hướng dẫn nhận hỗ trợ. Hệ thống sẽ chuyển bạn đến nhóm Zalo sau 4 giây…';
+    await new Promise(resolve => setTimeout(resolve, 4000));
     window.location.assign('https://zalo.me/g/ousylwepyljnfrkdfgak');
   } catch {
     status.textContent = 'Chưa ghi nhận được thông báo. Bạn vui lòng thử lại.';
